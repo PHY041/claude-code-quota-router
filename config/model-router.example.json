@@ -11,5 +11,9 @@
   "delegate_tiers": ["haiku", "sonnet"],
 
   "timeout": 4,
-  "min_chars": 0
+  "min_chars": 0,
+
+  "log_enabled": true,
+  "log_path": "",
+  "est_tokens_per_task": 75000
 }

@@ -21,6 +21,9 @@ mkdir -p "${HOOK_DIR}" "${CLAUDE}/agents"
 cp "${REPO}/hooks/judge.py" "${HOOK_DIR}/judge.py"
 echo "    hook    -> ${HOOK_DIR}/judge.py"
 
+cp "${REPO}/stats.py" "${HOOK_DIR}/stats.py"
+echo "    stats   -> ${HOOK_DIR}/stats.py"
+
 cp "${REPO}/agents/worker-haiku.md"  "${CLAUDE}/agents/worker-haiku.md"
 cp "${REPO}/agents/worker-sonnet.md" "${CLAUDE}/agents/worker-sonnet.md"
 echo "    agents  -> ${CLAUDE}/agents/worker-{haiku,sonnet}.md"
@@ -89,4 +92,9 @@ Next steps:
      You should see a JSON object routing to worker-haiku. A prompt like
      "redesign the auth architecture for multi-tenant SaaS" should print
      nothing (Opus handles it directly).
+
+  5. See how many Opus-equivalent tokens you are saving (Headroom-style):
+       python3 ~/.claude/hooks/quota-router/stats.py
+     Before you have a log, project from a task mix:
+       python3 ~/.claude/hooks/quota-router/stats.py --project --per-day 40 --mix dev
 EOF

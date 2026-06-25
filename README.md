@@ -168,6 +168,49 @@ measured confusion matrix (`benchmark/savings.py`):
 | Very lookup-heavy (60 / 30 / 10) | 59.6% |
 | Architecture-heavy (20 / 30 / 50) | 27.9% |
 
+### Track your own savings (Headroom-style)
+
+The hook logs one line per routing decision (again: **prompt text is never
+written**, only its length), and `stats.py` turns that log into a running tally
+of how much Opus quota you've actually saved:
+
+```bash
+python3 ~/.claude/hooks/quota-router/stats.py
+```
+
+```
+quota-router  ·  E = 75K tokens/task  ·  haiku 1x / sonnet 3x / opus 5x
+
+  day          prompts  haiku sonnet  opus   OTE saved
+  2026-06-25        37     22      9     6        1.59M
+  ----------------------------------------------------
+  total             37     22      9     6        1.59M
+
+  Opus-equivalent tokens saved:   1.59M  (57% of an all-Opus run of these 37 prompts)
+  context offloaded from Opus main loop: ~2.32M (31 prompts ran on a worker)
+```
+
+**The metric.** A given task costs roughly the same number of tokens `E` on any
+model (same files read, same tool calls) — `E` defaults to **75K**, the measured
+case-study figure. On the `haiku 1× / sonnet 3× / opus 5×` cost model, routing a
+task *down* instead of to Opus saves, in **Opus-equivalent tokens (OTE)**:
+`haiku → 0.8·E`, `sonnet → 0.4·E`, `opus → 0`. Savings are booked **only on
+prompts actually delegated**, so under `opus[1m]` (haiku-only delegation) the
+sonnet-graded prompts count as exactly zero — no phantom savings.
+
+**Get a number before you've logged anything** by projecting from a task mix:
+
+```bash
+python3 ~/.claude/hooks/quota-router/stats.py --project --per-day 40 --mix dev
+# 40 prompts/day, dev-realistic mix → ~1.6M OTE/day  ≈  48M OTE/month saved
+```
+
+The projection's rate (`0.8·h + 0.4·s`) reproduces the benchmark's by-mix
+numbers from first principles (balanced → 40% ≈ measured 39.8%; dev-realistic →
+54% ≈ measured 53.7%), so the daily figure is grounded in the same experiment,
+not a separate hand-wave. Tune `E` to your own usage with `--tokens` or
+`est_tokens_per_task` in the config.
+
 ### Does the cheap tier actually do the work?
 
 Routing correctly is worthless if Haiku then fumbles the task. Separately
@@ -191,6 +234,9 @@ ground truth — **3/3 correct**, at 1× the per-token cost of doing them on Opu
 | `delegate_tiers` | `["haiku","sonnet"]` | which tiers get delegated (set to `["haiku"]` on `opus[1m]` — see above) |
 | `timeout` | `4` | judge timeout in seconds; on timeout, fail open to Opus |
 | `min_chars` | `0` | skip prompts shorter than this |
+| `log_enabled` | `true` | append one JSONL line per routing decision so `stats.py` can tally savings (the prompt **text is never written** — only its char count) |
+| `log_path` | `""` | decision log file; `""` → `~/.claude/quota-router-log.jsonl` |
+| `est_tokens_per_task` | `75000` | avg tokens a task burns on its worker model; used **only** by `stats.py` to convert decisions into Opus-equivalent tokens saved |
 
 **Bypass any single prompt** by starting it with `~` (the hook skips `/`, `<`,
 and `~` prefixes). **Disable entirely** by setting `enabled: false` or removing

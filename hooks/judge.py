@@ -26,6 +26,7 @@ JSON object; otherwise print nothing.
 import json
 import sys
 import os
+import datetime
 import urllib.request
 import pathlib
 
@@ -48,6 +49,16 @@ DEFAULT_CFG = {
     "delegate_tiers": ["haiku", "sonnet"],
     "timeout": 4,
     "min_chars": 0,
+    # --- savings telemetry (read by stats.py) ---
+    # log one JSONL line per routing decision so daily token savings can be
+    # computed. The prompt TEXT is never written — only its char count.
+    "log_enabled": True,
+    "log_path": "",  # "" -> ~/.claude/quota-router-log.jsonl
+    # avg tokens a single task consumes on its worker model. Used only by
+    # stats.py to convert routing decisions into "Opus-equivalent tokens
+    # saved". Default is the measured case-study figure (~75K on a
+    # repo-exploration task on this machine); tune to your own usage.
+    "est_tokens_per_task": 75000,
 }
 
 SYS = """你是 Claude Code 的"任务难度分级器"。读用户的 prompt，判断该用哪一档模型执行。
@@ -161,6 +172,30 @@ def build_directive(tier: str, agent: str, reason: str) -> str:
     )
 
 
+def log_decision(cfg: dict, judged: str, delegated, prompt_len: int) -> None:
+    """Append one routing decision to the JSONL log. Fail-silent.
+
+    Privacy: the prompt TEXT is never written — only its character count.
+    `delegated` is the tier actually offloaded to a subagent, or None when
+    Opus ends up handling the prompt itself (opus tier, or a tier excluded
+    from delegate_tiers). stats.py books savings only on delegated rows.
+    """
+    if not cfg.get("log_enabled", True):
+        return
+    try:
+        path = cfg.get("log_path") or str(HOME / ".claude" / "quota-router-log.jsonl")
+        rec = {
+            "ts": datetime.datetime.now().isoformat(timespec="seconds"),
+            "judged": judged,
+            "delegated": delegated,
+            "chars": int(prompt_len),
+        }
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        return  # telemetry must never break the hook
+
+
 def main() -> None:
     try:
         data = json.loads(sys.stdin.read() or "{}")
@@ -188,13 +223,20 @@ def main() -> None:
     except Exception:
         return  # fail-open -> Opus handles it as usual
 
-    delegate = cfg.get("delegate_tiers", ["haiku", "sonnet"])
-    if tier not in delegate:
-        return  # opus tier / non-delegated tier / unknown -> Opus handles directly
+    if tier not in ("haiku", "sonnet", "opus"):
+        return  # unknown label -> Opus handles; nothing meaningful to record
 
+    delegate = cfg.get("delegate_tiers", ["haiku", "sonnet"])
     agent = cfg.get("tier_agent", {}).get(tier)
-    if not agent:
-        return
+    will_delegate = (tier in delegate) and bool(agent)
+
+    # record the decision (fail-silent) BEFORE emitting, so stats.py can
+    # aggregate real savings. Opus-tier and non-delegated rows are logged too
+    # (delegated=None) so the mix and total volume stay honest.
+    log_decision(cfg, tier, tier if will_delegate else None, len(prompt))
+
+    if not will_delegate:
+        return  # opus tier / non-delegated tier -> Opus handles directly
 
     out = {
         "hookSpecificOutput": {
