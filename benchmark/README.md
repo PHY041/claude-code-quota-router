@@ -7,10 +7,14 @@ means.
 
 ## The circularity problem (and how we avoid it)
 
-The router's judge is `gemini-2.5-flash`. If we let any Gemini model also decide
-the ground-truth labels, the benchmark would just measure "does Flash agree with
-Google's own family" — useless. So three *different* model families play three
-*separate* roles, and the one under test never labels its own exam:
+The router's judge is `gemini-2.5-flash`. If that same model also decided the
+ground-truth labels, the benchmark would just measure "does Flash agree with
+itself" — useless. So the model under test **never labels its own exam**: ground
+truth comes from two *other* annotators, and the key independence guard is that
+one of them is a **different vendor** (OpenAI). Two vendors fill three separate
+roles below. (Honest caveat: annotator B, `gemini-2.5-pro`, shares Google's
+family with the judge — so it's the **OpenAI** annotator's independent agreement
+that actually rules out same-model circularity, not a clean three-family split.)
 
 | Role | Model | Family | Used for |
 |------|-------|--------|----------|

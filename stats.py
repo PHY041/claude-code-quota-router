@@ -135,21 +135,33 @@ def report(rows: list[dict], E: float) -> None:
 
 
 def project(per_day: float, mix: tuple[float, float, float], E: float,
-            mix_name: str | None) -> None:
+            mix_name: str | None, delegate: set[str]) -> None:
     h, s, o = mix
-    rate = SAVE_FRAC["haiku"] * h + SAVE_FRAC["sonnet"] * s  # OTE saved / (task*E)
+    # Only tiers you actually delegate save quota. On opus[1m], delegate_tiers
+    # is ["haiku"] (sonnet subagents inherit the [1m] flag and fail, upstream
+    # #57249) — so sonnet-tier prompts fall through to Opus and save nothing.
+    fr_h = SAVE_FRAC["haiku"] if "haiku" in delegate else 0.0
+    fr_s = SAVE_FRAC["sonnet"] if "sonnet" in delegate else 0.0
+    rate = fr_h * h + fr_s * s                       # OTE saved / (task*E)
+    ideal = SAVE_FRAC["haiku"] * h + SAVE_FRAC["sonnet"] * s   # both tiers on
     saved_day = per_day * E * rate
     all_opus_day = per_day * E
     label = mix_name or f"custom {h:.0%}/{s:.0%}/{o:.0%}"
+    deleg_str = "+".join(t for t in ("haiku", "sonnet") if t in delegate) or "none"
     print(f"projection  ·  {per_day:g} prompts/day  ·  mix '{label}' "
           f"(haiku {h:.0%} / sonnet {s:.0%} / opus {o:.0%})")
-    print(f"             ·  E = {fmt(E)} tokens/task\n")
-    print(f"  savings rate (ideal routing):   {rate * 100:.0f}%  "
+    print(f"             ·  E = {fmt(E)} tokens/task  ·  delegating: {deleg_str}\n")
+    print(f"  savings rate (this machine):    {rate * 100:.0f}%  "
           f"of the all-Opus token spend")
     print(f"  Opus-equivalent tokens saved:")
     print(f"      per day:    {fmt(saved_day)}   (of {fmt(all_opus_day)} all-Opus)")
     print(f"      per week:   {fmt(saved_day * 7)}")
     print(f"      per month:  {fmt(saved_day * 30)}")
+    if rate < ideal - 1e-9:
+        gap = (ideal - rate) * all_opus_day
+        print(f"\n  ⚠ sonnet tier is NOT delegating here (delegate_tiers={sorted(delegate)},"
+              f" upstream #57249).\n    With sonnet delegation too, the rate rises to "
+              f"{ideal * 100:.0f}% — an extra {fmt(gap)}/day.")
     print(f"\n  note: ideal-routing estimate. The benchmark measured 99.4% exact "
           f"routing,\n  which trims real savings by only ~0.2-0.4 percentage points. "
           f"Tune E with\n  --tokens or est_tokens_per_task in ~/.claude/model-router.json.")
@@ -169,8 +181,13 @@ def main() -> None:
     ap.add_argument("--h", type=float, help="custom haiku fraction (with --s --o)")
     ap.add_argument("--s", type=float, help="custom sonnet fraction")
     ap.add_argument("--o", type=float, help="custom opus fraction")
+    ap.add_argument("--all-tiers", action="store_true",
+                    help="project as if both haiku+sonnet delegate (ignore delegate_tiers)")
     args = ap.parse_args()
 
+    delegate = set(cfg.get("delegate_tiers", ["haiku", "sonnet"]))
+    if args.all_tiers:
+        delegate = {"haiku", "sonnet"}
     if args.project:
         if args.h is not None and args.s is not None and args.o is not None:
             total = args.h + args.s + args.o
@@ -178,9 +195,9 @@ def main() -> None:
                 print("fractions must sum to > 0", file=sys.stderr)
                 sys.exit(2)
             mix = (args.h / total, args.s / total, args.o / total)
-            project(args.per_day, mix, args.tokens, None)
+            project(args.per_day, mix, args.tokens, None, delegate)
         else:
-            project(args.per_day, MIXES[args.mix], args.tokens, args.mix)
+            project(args.per_day, MIXES[args.mix], args.tokens, args.mix, delegate)
         return
 
     report(read_log(pathlib.Path(args.log)), args.tokens)

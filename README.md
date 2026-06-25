@@ -13,7 +13,8 @@ It only ever routes **down**, never silently sends a hard task to a weak model
 (measured under-route rate on a 180-prompt benchmark: **0**), and **fails open** —
 any error, timeout, or missing key just lets Opus handle the prompt as usual.
 
-Works in **English and Chinese** with identical accuracy.
+Works in both **English and Chinese** — **0 under-routes in each language** on
+the benchmark (exact-match 100% EN / 98.9% ZH; the one miss is a safe over-route).
 
 > Scope: this is built for **Claude Code on a Max/Pro subscription**, where the
 > three native tiers (Opus 4.8 / Sonnet 4.6 / Haiku 4.5) are all covered and the
@@ -108,10 +109,13 @@ sonnet-tier prompts are simply handled by Opus — no failure, just less savings
 ## Results
 
 Reproducible benchmark (`benchmark/`), **180 hand- and model-labeled prompts**,
-bilingual (EN 89 / ZH 91), ground truth fixed by **two independent annotators
-from different model families** (GPT-5.4 + Gemini-2.5-Pro) — *neither of which is
-the `gemini-2.5-flash` model under test*. Cost model: **haiku 1× · sonnet 3× ·
-opus 5×** (relative per-token, Anthropic mid-2026).
+bilingual (EN 89 / ZH 91), ground truth fixed by **two independent annotators**
+(OpenAI **GPT-5.4** + Google **Gemini-2.5-Pro**), kept **only where both agree** —
+*neither is the `gemini-2.5-flash` model under test*. The cross-vendor guard is
+GPT-5.4: Gemini-2.5-Pro shares Google's family with the judge, so it's OpenAI's
+independent agreement that rules out same-model circularity (see *Independent
+audit* below). Cost model: **haiku 1× · sonnet 3× · opus 5×** (relative
+per-token, Anthropic mid-2026).
 
 | System | Exact route | **Under-route (quality risk)** | Effective savings vs all-Opus |
 |--------|:----------:|:------------------------------:|:-----------------------------:|
@@ -168,7 +172,33 @@ measured confusion matrix (`benchmark/savings.py`):
 | Very lookup-heavy (60 / 30 / 10) | 59.6% |
 | Architecture-heavy (20 / 30 / 50) | 27.9% |
 
+### Independent audit
+
+The benchmark was re-audited by an **independent model from a third vendor**
+(OpenAI's Codex CLI) under a deliberately skeptical brief: trust only the raw
+data files, recompute every headline number with fresh code, and hunt for
+circularity or overclaiming. Verdict: **SOUND-WITH-CAVEATS**.
+
+- Every headline number reproduced exactly from the raw artifacts — 179/180
+  exact (99.4%), **0/180 under-routes**, 39.1% effective savings, κ = 1.000.
+- **No fatal circularity**: `gemini-2.5-flash` labels appear nowhere in the
+  ground truth, and the single miss (`c077`) proves predictions weren't copied
+  from the truth labels.
+- Caveats it raised (now reflected above): ground truth is LLM-labeled, not
+  human-adjudicated; 144/180 prompts are synthetic; N=180 is small (0
+  under-routes implies only a ~1.7% rule-of-three upper bound, not a proven 0%);
+  annotator B (`gemini-2.5-pro`) shares Google's family with the judge; and the
+  benchmark measures routing *classification*, not delegated-task completion.
+
+Full report, including the recomputation tables: [`benchmark/CODEX_VERDICT.md`](benchmark/CODEX_VERDICT.md).
+
 ### Track your own savings (Headroom-style)
+
+> Full per-day token math, the OTE formula, and a sensitivity table:
+> **[SAVINGS.md](SAVINGS.md)**. TL;DR — a typical 40-prompt dev day on `opus[1m]`
+> saves **≈1.2M Opus-equivalent tokens/day** (≈36M/month); **1.62M/day** once
+> Sonnet delegation is unblocked.
+
 
 The hook logs one line per routing decision (again: **prompt text is never
 written**, only its length), and `stats.py` turns that log into a running tally
