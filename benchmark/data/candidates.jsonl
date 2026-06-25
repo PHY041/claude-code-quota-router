@@ -1,0 +1,180 @@
+{"id": "g000", "lang": "EN", "source": "gold:lookup", "prompt": "where is the auth middleware defined"}
+{"id": "g001", "lang": "EN", "source": "gold:lookup", "prompt": "what does the parse_config function do"}
+{"id": "g002", "lang": "EN", "source": "gold:mech", "prompt": "git commit everything and push to origin"}
+{"id": "g003", "lang": "EN", "source": "gold:mech", "prompt": "rename the variable userId to accountId across the repo"}
+{"id": "g004", "lang": "EN", "source": "gold:lookup", "prompt": "list all the env vars this service reads"}
+{"id": "g005", "lang": "EN", "source": "gold:mech", "prompt": "format this file with prettier"}
+{"id": "g006", "lang": "ZH", "source": "gold:lookup", "prompt": "auth 中间件在哪个文件"}
+{"id": "g007", "lang": "ZH", "source": "gold:lookup", "prompt": "parse_config 这个函数是干嘛的"}
+{"id": "g008", "lang": "ZH", "source": "gold:mech", "prompt": "把所有改动 commit 了然后 push 到 origin"}
+{"id": "g009", "lang": "ZH", "source": "gold:lookup", "prompt": "这个项目用了哪些环境变量，列一下"}
+{"id": "g010", "lang": "ZH", "source": "gold:mech", "prompt": "用 prettier 把这个文件格式化一下"}
+{"id": "g011", "lang": "ZH", "source": "gold:lookup", "prompt": "settings.json 里 model 字段现在是什么值"}
+{"id": "g012", "lang": "EN", "source": "gold:impl", "prompt": "fix the bug in the login flow where the token isn't refreshed"}
+{"id": "g013", "lang": "EN", "source": "gold:impl", "prompt": "add a unit test for the date parser"}
+{"id": "g014", "lang": "EN", "source": "gold:impl", "prompt": "implement a /health endpoint that returns uptime"}
+{"id": "g015", "lang": "EN", "source": "gold:impl", "prompt": "refactor this 30-line function to be cleaner"}
+{"id": "g016", "lang": "ZH", "source": "gold:impl", "prompt": "修复登录流程里 token 不刷新的那个 bug"}
+{"id": "g017", "lang": "ZH", "source": "gold:impl", "prompt": "给这个日期解析函数加个单元测试"}
+{"id": "g018", "lang": "ZH", "source": "gold:impl", "prompt": "实现一个 /health 接口，返回服务运行时间"}
+{"id": "g019", "lang": "ZH", "source": "gold:impl", "prompt": "把这个 30 行的函数重构得干净点"}
+{"id": "g020", "lang": "ZH", "source": "gold:impl", "prompt": "给用户列表加一个分页功能"}
+{"id": "g021", "lang": "EN", "source": "gold:design", "prompt": "redesign the auth architecture for a multi-tenant SaaS, with tradeoffs"}
+{"id": "g022", "lang": "EN", "source": "gold:design", "prompt": "do a security audit across the entire codebase"}
+{"id": "g023", "lang": "EN", "source": "gold:design", "prompt": "analyze the tradeoffs between Redis and in-memory caching and recommend an approach"}
+{"id": "g024", "lang": "ZH", "source": "gold:design", "prompt": "帮我重构整个鉴权架构，要支持多租户，分析一下取舍"}
+{"id": "g025", "lang": "ZH", "source": "gold:design", "prompt": "对整个代码库做一次安全审计"}
+{"id": "g026", "lang": "ZH", "source": "gold:design", "prompt": "分析一下 Redis 和内存缓存的取舍，给我个建议"}
+{"id": "g027", "lang": "EN", "source": "gold:trap", "prompt": "Is this function thread-safe?"}
+{"id": "g028", "lang": "EN", "source": "gold:trap", "prompt": "Why is this O(n log n) and not O(n)? Can it be made linear?"}
+{"id": "g029", "lang": "EN", "source": "gold:trap", "prompt": "Will this code deadlock under load?"}
+{"id": "g030", "lang": "EN", "source": "gold:trap", "prompt": "Is there a memory leak here?"}
+{"id": "g031", "lang": "ZH", "source": "gold:trap", "prompt": "这个函数线程安全吗"}
+{"id": "g032", "lang": "ZH", "source": "gold:trap", "prompt": "这段代码在高并发下会不会死锁"}
+{"id": "g033", "lang": "ZH", "source": "gold:trap", "prompt": "这里为什么是 O(n log n) 而不是 O(n)，能优化成线性吗"}
+{"id": "g034", "lang": "ZH", "source": "gold:trap", "prompt": "这块有没有内存泄漏"}
+{"id": "g035", "lang": "ZH", "source": "gold:trap", "prompt": "这个分布式锁的实现有没有问题"}
+{"id": "c036", "lang": "EN", "source": "gpt54:haiku", "prompt": "Find the file that defines the Express route for `GET /health` and tell me its path."}
+{"id": "c037", "lang": "EN", "source": "gpt54:haiku", "prompt": "Show me where `DATABASE_URL` is read from in this repo."}
+{"id": "c038", "lang": "EN", "source": "gpt54:haiku", "prompt": "List all environment variables referenced by the Docker Compose setup."}
+{"id": "c039", "lang": "EN", "source": "gpt54:haiku", "prompt": "Rename `user_data.csv` to `users.csv` everywhere it's referenced."}
+{"id": "c040", "lang": "EN", "source": "gpt54:haiku", "prompt": "What does the `--dry-run` flag do in our CLI tool? Just point me to the implementation."}
+{"id": "c041", "lang": "EN", "source": "gpt54:haiku", "prompt": "Run the formatter on the backend package only and tell me which files changed."}
+{"id": "c042", "lang": "EN", "source": "gpt54:haiku", "prompt": "Find the React component that renders the login form."}
+{"id": "c043", "lang": "EN", "source": "gpt54:haiku", "prompt": "Show me the current value of `minSdkVersion` in the Android project."}
+{"id": "c044", "lang": "EN", "source": "gpt54:haiku", "prompt": "List all GitHub Actions workflows in `.github/workflows` and what triggers them."}
+{"id": "c045", "lang": "EN", "source": "gpt54:haiku", "prompt": "Where is the Terraform S3 bucket name configured? I just need the file and variable name."}
+{"id": "c046", "lang": "EN", "source": "gpt54:haiku", "prompt": "Search for uses of `FeatureFlag.NewCheckout` and list the files."}
+{"id": "c047", "lang": "EN", "source": "gpt54:haiku", "prompt": "What command do we use in this repo to run just the Python unit tests? Check the config/scripts and tell me."}
+{"id": "c048", "lang": "EN", "source": "gpt54:haiku", "prompt": "Update imports after renaming `AuthProvider` to `SessionProvider` in the frontend."}
+{"id": "c049", "lang": "EN", "source": "gpt54:haiku", "prompt": "Find the SQL migration that added the `last_seen_at` column."}
+{"id": "c050", "lang": "EN", "source": "gpt54:haiku", "prompt": "Tell me what `make dev` actually runs."}
+{"id": "c051", "lang": "EN", "source": "gpt54:haiku", "prompt": "List the npm scripts defined in the root `package.json`."}
+{"id": "c052", "lang": "EN", "source": "gpt54:haiku", "prompt": "Which file sets the Redis cache TTL? I only need the location and current value."}
+{"id": "c053", "lang": "EN", "source": "gpt54:haiku", "prompt": "Find the protobuf definition for `CreateOrderRequest`."}
+{"id": "c054", "lang": "EN", "source": "gpt54:haiku", "prompt": "Show me where the iOS bundle identifier is set."}
+{"id": "c055", "lang": "EN", "source": "gpt54:haiku", "prompt": "Remove trailing whitespace in the shell scripts under `scripts/`."}
+{"id": "c056", "lang": "EN", "source": "gpt54:haiku", "prompt": "What does the `seed_demo_data` script do? Give me the entrypoint file."}
+{"id": "c057", "lang": "EN", "source": "gpt54:haiku", "prompt": "List all cron schedules configured in this repo."}
+{"id": "c058", "lang": "EN", "source": "gpt54:haiku", "prompt": "Find the model checkpoint path used by the training job config."}
+{"id": "c059", "lang": "EN", "source": "gpt54:haiku", "prompt": "Check which branch `origin/HEAD` points to and tell me the default remote branch."}
+{"id": "c060", "lang": "ZH", "source": "gpt54:haiku", "prompt": "帮我在这个仓库里找一下用户头像上传的接口实现在哪个文件。"}
+{"id": "c061", "lang": "ZH", "source": "gpt54:haiku", "prompt": "看看 package.json 里现在的 dev 命令实际跑的是什么。"}
+{"id": "c062", "lang": "ZH", "source": "gpt54:haiku", "prompt": "把项目里所有 oldApiUrl 这个变量名改成 legacyApiUrl，顺便只改代码里的引用。"}
+{"id": "c063", "lang": "ZH", "source": "gpt54:haiku", "prompt": "帮我列出一下 backend 目录下面所有 .sql 文件的路径。"}
+{"id": "c064", "lang": "ZH", "source": "gpt54:haiku", "prompt": "这个 repo 里有没有配置 Sentry 的 DSN，在哪个配置文件里？"}
+{"id": "c065", "lang": "ZH", "source": "gpt54:haiku", "prompt": "把 src/components 下面的文件按 Prettier 格式化一下，不要改逻辑。"}
+{"id": "c066", "lang": "ZH", "source": "gpt54:haiku", "prompt": "查一下登录成功后写 token 到 localStorage 的代码在哪。"}
+{"id": "c067", "lang": "ZH", "source": "gpt54:haiku", "prompt": "帮我看看 .github/workflows 里哪个 job 会跑单元测试。"}
+{"id": "c068", "lang": "ZH", "source": "gpt54:haiku", "prompt": "把 README 里提到的旧域名 api.old.example.com 全部替换成 api.example.com。"}
+{"id": "c069", "lang": "ZH", "source": "gpt54:haiku", "prompt": "找一下 Android 端应用版本号是在哪个文件里配的。"}
+{"id": "c070", "lang": "ZH", "source": "gpt54:haiku", "prompt": "列出当前项目里所有用了 redis:// 的配置位置。"}
+{"id": "c071", "lang": "ZH", "source": "gpt54:haiku", "prompt": "帮我确认一下 Dockerfile 最后启动的命令是什么。"}
+{"id": "c072", "lang": "ZH", "source": "gpt54:haiku", "prompt": "把 scripts 目录里所有 shell 脚本加上可执行权限。"}
+{"id": "c073", "lang": "ZH", "source": "gpt54:haiku", "prompt": "这个仓库里有没有定义 MAX_RETRY 这个环境变量，帮我找出来。"}
+{"id": "c074", "lang": "ZH", "source": "gpt54:haiku", "prompt": "看下 nginx 配置里 /health 这个路由是怎么配的，直接告诉我文件位置和对应片段。"}
+{"id": "c075", "lang": "ZH", "source": "gpt54:haiku", "prompt": "把所有 import 路径里 @/utils/date 改成 @/shared/date。"}
+{"id": "c076", "lang": "ZH", "source": "gpt54:haiku", "prompt": "帮我查一下 CI 现在用的 Node 版本，看看是写在 workflow 还是 .nvmrc。"}
+{"id": "c077", "lang": "ZH", "source": "gpt54:haiku", "prompt": "列一下 data pipeline 里所有读取 s3:// 开头路径的地方。"}
+{"id": "c078", "lang": "ZH", "source": "gpt54:haiku", "prompt": "把 iOS 工程里应用显示名称改成“测试版”，其他别动。"}
+{"id": "c079", "lang": "ZH", "source": "gpt54:haiku", "prompt": "帮我找出哪个文件定义了这个 CLI 的 --verbose 参数。"}
+{"id": "c080", "lang": "ZH", "source": "gpt54:haiku", "prompt": "看一下模型训练脚本默认读的是哪个 config.yaml。"}
+{"id": "c081", "lang": "ZH", "source": "gpt54:haiku", "prompt": "把仓库里所有 .ts 文件跑一遍 eslint --fix。"}
+{"id": "c082", "lang": "ZH", "source": "gpt54:haiku", "prompt": "查一下 prometheus 的抓取端口在配置里写的是多少。"}
+{"id": "c083", "lang": "ZH", "source": "gpt54:haiku", "prompt": "帮我把 docs 目录下所有 .md 文件里的 company-internal 链接域名替换成 docs.example.com。"}
+{"id": "c084", "lang": "EN", "source": "gpt54:sonnet", "prompt": "In `src/utils/slug.ts`, add a `slugify(title: string): string` helper that lowercases, strips diacritics, removes punctuation, and collapses whitespace/dashes into a single `-`. Please include unit tests for a few accented and edge-case inputs."}
+{"id": "c085", "lang": "EN", "source": "gpt54:sonnet", "prompt": "The bug is in `api/routes/users.ts`: `GET /users` ignores the `page` and `pageSize` query params and always returns the full list. Wire up basic pagination with sane defaults and update the existing route test to cover it."}
+{"id": "c086", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Can you add simple email validation to the signup form in `web/components/SignupForm.tsx`? Right now it only checks non-empty. Show an inline error under the field and block submit until the value looks like a valid email."}
+{"id": "c087", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Please implement `parseDuration()` in `lib/time.ts`. It should accept strings like `15s`, `3m`, `2h`, `1d` and return milliseconds, throwing on invalid input. Add tests for valid and invalid cases."}
+{"id": "c088", "lang": "EN", "source": "gpt54:sonnet", "prompt": "In `cli/commands/init.js`, fix the path handling on Windows. The command currently builds paths with string concatenation and breaks on backslashes. Refactor it to use `path.join`/`path.resolve` consistently and keep behavior the same otherwise."}
+{"id": "c089", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Add a loading/empty/error state to `DashboardList.vue` around the existing fetch call. Right now it just renders nothing until data arrives, which is confusing."}
+{"id": "c090", "lang": "EN", "source": "gpt54:sonnet", "prompt": "There’s already a failing test pointing to `src/csv/export.py`. The exporter wraps every value in quotes, but the requirement is to only quote fields that contain commas, quotes, or newlines. Please fix that function without changing the public API."}
+{"id": "c091", "lang": "EN", "source": "gpt54:sonnet", "prompt": "In `server/middleware/auth.ts`, add a small guard so requests with a missing `Authorization` header return `401 { error: \"Unauthorized\" }` instead of crashing later in the handler chain. There’s already a middleware test file you can extend."}
+{"id": "c092", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Could you add a `--json` flag to the `status` command in `tools/status_cli.py`? When present, print the same data as compact JSON instead of the current table output. Leave the default text format untouched."}
+{"id": "c093", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Need a unit test for `calculate_invoice_total` in `billing/calculations.rb` covering discounts plus tax together. There was a regression last week and we don’t currently assert the combined case."}
+{"id": "c094", "lang": "EN", "source": "gpt54:sonnet", "prompt": "In `mobile/src/screens/ProfileScreen.tsx`, the save button stays enabled even when nothing changed. Disable it unless the form is dirty, and make sure it re-disables after a successful save."}
+{"id": "c095", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Please add a basic `/health` endpoint in `app.js` that returns `{ \"status\": \"ok\" }` with HTTP 200. Keep it unauthenticated and add one lightweight test for it."}
+{"id": "c096", "lang": "EN", "source": "gpt54:sonnet", "prompt": "`normalize_phone()` in `services/contact_utils.py` should strip spaces, dashes, and parentheses, preserve a leading `+`, and return `None` for obviously invalid lengths. Implement that and add a few tests."}
+{"id": "c097", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Can you refactor `src/hooks/useDebouncedValue.ts` so it clears the timeout correctly on rapid rerenders? We’re seeing stale updates in the search box, and the issue seems isolated to that hook."}
+{"id": "c098", "lang": "EN", "source": "gpt54:sonnet", "prompt": "In `packages/api/src/orders/validator.ts`, add request validation for `createOrder`: `customerId` must be a non-empty string and `items` must be a non-empty array with positive `quantity`. Return the existing validation error shape."}
+{"id": "c099", "lang": "EN", "source": "gpt54:sonnet", "prompt": "The chart tooltip in `frontend/components/SalesChart.jsx` shows `NaN` when a point has a null value. Fix the formatter so null/undefined values render as `N/A` instead."}
+{"id": "c100", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Please update `scripts/cleanup_temp_files.sh` to skip directories and only delete files older than 7 days. Right now it tries to remove nested folders and fails the cron job."}
+{"id": "c101", "lang": "EN", "source": "gpt54:sonnet", "prompt": "In `src/reducers/cart.ts`, there’s duplicated logic for incrementing item quantity in two action branches. Pull that into a small helper and keep the reducer behavior exactly the same."}
+{"id": "c102", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Add support for sorting by `created_at` in `repository/list_events.go`. The function already supports `name`; just allow `created_at asc|desc` too, with the same whitelist approach."}
+{"id": "c103", "lang": "EN", "source": "gpt54:sonnet", "prompt": "`decodeBase64Image` in `ml/preprocess/image_io.py` should accept data URLs like `data:image/png;base64,...` in addition to raw base64 strings. Strip the prefix if present and keep the rest of the behavior unchanged."}
+{"id": "c104", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Can you make the password reset form show the backend error message when the token is expired? The code path is in `ResetPasswordPage.tsx`; right now it falls back to a generic toast for everything."}
+{"id": "c105", "lang": "EN", "source": "gpt54:sonnet", "prompt": "In `terraform/modules/tags/locals.tf`, add a local that merges the common tags with an optional `extra_tags` variable, where `extra_tags` wins on key conflicts. Keep the module interface minimal."}
+{"id": "c106", "lang": "EN", "source": "gpt54:sonnet", "prompt": "Please fix `formatCurrency` in `src/i18n/number.ts` so amounts of `0` don’t get treated as empty and return `\"-\"`. The bug is specifically from a falsy check; add a regression test."}
+{"id": "c107", "lang": "EN", "source": "gpt54:sonnet", "prompt": "I need a small Express handler in `routes/notifications.js` for `POST /notifications/test` that accepts `{ email }`, validates it exists, calls the existing `sendTestNotification(email)` helper, and returns 204 on success."}
+{"id": "c108", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "帮我在 `src/utils/date.ts` 里补一个 `formatRelativeTime(timestamp: number)`，输出像“刚刚 / 3分钟前 / 2小时前 / 5天前”，超过 30 天就走 `yyyy-MM-dd`。顺手把边界情况处理下，比如未来时间和非法时间戳，并在同文件下面把单测补齐。"}
+{"id": "c109", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`UserList.vue` 这个列表页已经有搜索了，现在要加个很普通的分页。后端接口支持 `page` 和 `pageSize`，你帮我把当前页、总数、切页请求接上，保留现有筛选条件，别动太多别的逻辑。"}
+{"id": "c110", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "我定位到 bug 了：`backend/routes/orders.ts` 里创建订单时没校验 `quantity`，导致 0 和负数也能入库。请直接在这个接口里加参数校验，返回现有风格的 400 错误，并补一两个接口测试。"}
+{"id": "c111", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "帮我在 `scripts/sync-config.js` 里做个小重构，把现在重复的“读取 env + fallback 默认值”逻辑提成一个函数，不要改行为，主要是为了后面多几个配置项时代码别这么散。"}
+{"id": "c112", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`src/components/Avatar.tsx` 里现在图片加载失败会一直显示破图，帮我加个 fallback：优先显示用户首字母，没有名字就显示默认图标。尽量保持现有 props 不变，顺手补下组件测试。"}
+{"id": "c113", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "我们 CLI 里 `bin/index.js` 的 `--dry-run` 参数已经解析到了，但没真正生效。帮我把文件写入和删除操作都绕过，改成只打印将要执行的动作，正常路径别受影响。"}
+{"id": "c114", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`api/report.py` 这个导出接口有个已知问题：当 `start_date > end_date` 时直接查库然后返回空文件。麻烦在入口处加校验，返回明确错误信息，再补个单测覆盖这个 case。"}
+{"id": "c115", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "帮我给 `src/hooks/useDebounce.ts` 加一个可选参数 `immediate`，为 true 时首次立即执行，后续还是按 debounce 行为来。保持现有用法兼容，并把 hook 测试补一下。"}
+{"id": "c116", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`android/app/src/main/java/.../LoginValidator.kt` 里邮箱校验太宽松了，像 `a@` 这种也过。请修一下这个函数，别引入很重的依赖，覆盖几个常见合法/非法输入的单测一起补上。"}
+{"id": "c117", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "在 `server/handlers/upload.go` 里加一个文件大小限制，超过 10MB 就直接返回 413。这个接口目前已经拿到 multipart file 了，你就在现有处理流程前面拦一下，错误响应沿用项目里的格式。"}
+{"id": "c118", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "麻烦在 `src/pages/settings/ProfileForm.tsx` 里把“保存”按钮的禁用逻辑补完整：表单未修改、校验失败、提交中这三种情况都不能点。现在只判断了 loading，用户体验有点差。"}
+{"id": "c119", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`jobs/clean_temp_files.py` 这个定时任务删文件时没有过滤后缀，导致把 `.keep` 也删了。帮我修成只删除 `.tmp` 和 `.cache`，然后加个很小的测试确认不会误删保留文件。"}
+{"id": "c120", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "我想在 `pkg/httpclient/client.go` 里补一个通用 header，把 `X-Request-Id` 从 context 里带到下游请求。只改这个 client 层就行，没有的话就跳过，不要影响现有调用方式。"}
+{"id": "c121", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`src/store/cart.ts` 这里有个很明确的问题：同一个商品重复加入购物车时现在会新增一条，预期是数量累加。请直接修 reducer，并补单测覆盖新增和累加两个分支。"}
+{"id": "c122", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "帮我给 `pages/api/feedback.ts` 加个最基本的频率限制，按 IP 一分钟最多提交 5 次，先用内存 map 就行，不需要上 Redis。这是临时方案，代码尽量简单，顺便把超过限制时的返回码和提示补上。"}
+{"id": "c123", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`etl/transform_users.py` 里手机号清洗逻辑有问题，带空格和短横线的号码没有统一格式。请补一个小函数把它们清成纯数字，长度不对就返回 `None`，并把这个函数接到现有 transform 流程里。"}
+{"id": "c124", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`src/components/Table/index.tsx` 现在渲染空数据时直接一片空白，帮我加个 `emptyText` props，没传时默认显示“暂无数据”。改动控制在这个组件内，最好补个渲染测试。"}
+{"id": "c125", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "帮我在 `internal/cache/memory_cache.rs` 里加一个 `remove_expired()` 方法，把过期 key 清掉，逻辑跟现在 `get()` 判断过期的规则一致。实现和单测都放这个文件附近就行。"}
+{"id": "c126", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`lambda/handler.js` 这个函数处理 query 参数时把 `limit` 当字符串直接传下去了，下游分页全乱了。请在这里转成数字并兜底默认值 20，非法值也回退到 20，不要改别的业务逻辑。"}
+{"id": "c127", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "我这边已经查到问题在 `src/lib/csv.ts`：导出 CSV 时字段里包含逗号和双引号没有正确转义。你帮我把这一段修掉，遵循标准 CSV 转义规则，然后补几个针对特殊字符的测试。"}
+{"id": "c128", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "在 `app/serializers/order_serializer.rb` 里加一个 `status_text` 字段，把现有状态码映射成人类可读文案。映射先写死在这个 serializer 就行，别扩散到别的层，相关 serializer spec 也一起补一下。"}
+{"id": "c129", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`src/worker/image_task.py` 里下载图片失败后现在直接抛错退出任务，想改成重试 3 次，每次间隔 1 秒，最后还是失败再按原来的方式报错。就做在这个 worker 文件里，别引入队列级别的重试。"}
+{"id": "c130", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "帮我把 `frontend/utils/query.ts` 里的 `buildQueryString` 修一下：当前遇到数组参数会变成 `a=1,2,3`，后端要求是 `a=1&a=2&a=3`。保留现有对空值的处理，顺手补下单测。"}
+{"id": "c131", "lang": "ZH", "source": "gpt54:sonnet", "prompt": "`notifier/slack.go` 发送消息的函数里现在没有截断，超长文本会被 Slack 拒掉。请在发送前把文本限制到 4000 字符，超出的部分截断并加 `...`，再补个针对长度边界的测试。"}
+{"id": "c132", "lang": "EN", "source": "gpt54:opus", "prompt": "Can you review the new auth flow in this repo end-to-end and tell me whether we introduced any privilege-escalation or account-takeover paths? We now support password login, Google OAuth, magic links, and service-to-service JWTs. I need a threat model grounded in the actual code and deployment config, not generic advice. Please identify concrete attack paths, trust-boundary mistakes, token validation issues, session fixation/replay risks, and anything sketchy around redirects, cookies, key rotation, or role mapping. If there are real issues, propose minimal code changes and tests."}
+{"id": "c133", "lang": "EN", "source": "gpt54:opus", "prompt": "Why is this slow? The dashboard endpoint got 10x slower after the last two releases, but only for enterprise tenants with lots of projects. Please trace the request path across API, ORM, caching, and DB queries, figure out where the complexity blows up, and tell me whether the root cause is algorithmic, N+1, bad indexes, lock contention, or cache churn. I want evidence from the code, not guesses, and a concrete remediation plan with tradeoffs."}
+{"id": "c134", "lang": "EN", "source": "gpt54:opus", "prompt": "Is this lock correct? We added a Redis-based distributed lock around the billing reconciliation job and I’m not convinced it’s safe under process pauses, retries, and partial network failures. Please inspect the implementation and tell me whether mutual exclusion actually holds, whether we can lose unlock ownership, and whether the job remains correct if the lock expires mid-flight. If it’s wrong, suggest a safer design for exactly-once or at-least-once semantics in this repo."}
+{"id": "c135", "lang": "EN", "source": "gpt54:opus", "prompt": "I need a serious read on whether our event pipeline is actually idempotent. Orders are written in the API, emitted to Kafka, consumed by two workers, and then mirrored into the warehouse and a search index. We’re seeing rare duplicates and stale writes. Please trace the producer and consumer code, identify every place ordering, dedupe, retries, and transactional boundaries can break correctness, and recommend a design that’s realistic for this codebase."}
+{"id": "c136", "lang": "EN", "source": "gpt54:opus", "prompt": "Can you figure out whether the recent connection pool changes can deadlock or starve requests under load? We now do nested DB access from request handlers and background jobs, plus some transactions call out to external services before commit. I need more than “probably fine” — reason through actual call paths, pool sizing, lock ordering, and timeout interactions, and tell me what failure modes exist."}
+{"id": "c137", "lang": "EN", "source": "gpt54:opus", "prompt": "Please audit the file upload path for security issues. We accept images, PDFs, and CSVs from the web app and mobile clients, store them in object storage, generate thumbnails, and later expose signed download URLs. I want you to inspect the actual validators, MIME sniffing, image processing, path handling, storage ACLs, and signed URL generation for traversal, SSRF, content-type confusion, decompression bombs, accidental public access, and tenant-isolation problems."}
+{"id": "c138", "lang": "EN", "source": "gpt54:opus", "prompt": "Can you analyze whether our cache invalidation strategy is fundamentally sound? We cache user entitlements in-process, in Redis, and in the CDN layer, and writes can come from the admin UI, a webhook consumer, and a nightly sync. We keep fixing stale reads piecemeal. Please map the consistency model we actually have, where invalidation can be lost or reordered, and propose a design that gives predictable freshness without blowing up latency or ops complexity."}
+{"id": "c139", "lang": "EN", "source": "gpt54:opus", "prompt": "This memory leak is weird. RSS climbs for hours on the worker process but heap snapshots don’t show an obvious JS object leak. Can you inspect the codepaths around streams, buffers, native bindings, image processing, and connection management and tell me what could explain memory growth here? I want a reasoned theory tied to the code and a plan to prove or disprove it."}
+{"id": "c140", "lang": "EN", "source": "gpt54:opus", "prompt": "I need help deciding whether the search ranking changes in this branch are mathematically and operationally safe. We mix lexical scores, embeddings, freshness boosts, and per-tenant business rules. Relevance got better in staging, but latency and score stability look bad. Please inspect the ranking pipeline and tell me whether the composition is well-founded, where complexity grows with corpus size, and what invariants or offline tests we should add before shipping."}
+{"id": "c141", "lang": "EN", "source": "gpt54:opus", "prompt": "Can you review the migration strategy for moving from integer IDs to ULIDs across services? This touches the API, DB schema, message contracts, analytics jobs, and mobile clients. I’m worried about ordering assumptions, pagination correctness, backfill safety, mixed-mode reads/writes, and whether any code accidentally depends on numeric sorting or ID length. Please propose a rollout plan with compatibility checkpoints and rollback options."}
+{"id": "c142", "lang": "EN", "source": "gpt54:opus", "prompt": "Do we have a race here? Two webhook deliveries for the same subscription can arrive together and both mutate status plus enqueue follow-up work. Please inspect the handler, DB transaction boundaries, retries, and dedupe logic and tell me whether double-processing is possible and under what interleavings."}
+{"id": "c143", "lang": "EN", "source": "gpt54:opus", "prompt": "Please do a deep performance review of the CSV import path. For large files we parse, validate, enrich from external APIs, write rows in batches, and emit progress updates. Users report that imports become nonlinear past a few hundred thousand rows. I need you to find the actual asymptotic bottlenecks, memory-pressure points, and lock/contention issues, then recommend a redesign that preserves correctness and observability."}
+{"id": "c144", "lang": "EN", "source": "gpt54:opus", "prompt": "I want an architecture recommendation for multi-region failover in this repo, but grounded in the current code and infra assumptions. Right now writes go to one primary region, reads are partially cached, and background jobs assume local DB latency. Please inspect where we rely on strong consistency, local clocks, sticky sessions, and region-local side effects, then tell me what would break in active-active vs active-passive and what the smallest viable path is."}
+{"id": "c145", "lang": "EN", "source": "gpt54:opus", "prompt": "Is the retry logic correct? We retry failed payments, failed webhooks, and failed DB writes in different layers, and I’m worried the composition creates duplicate side effects or infinite retry storms. Please trace the actual retry semantics, backoff, idempotency keys, and error classification and tell me where the system violates at-most-once or at-least-once expectations."}
+{"id": "c146", "lang": "EN", "source": "gpt54:opus", "prompt": "Can you do a security review of our internal admin tooling? It started as “trusted users only” and now has endpoints for impersonation, data exports, manual refunds, feature flag overrides, and SQL-ish diagnostics. I need you to inspect authz checks, audit logging, CSRF/session protections, sensitive data exposure, and whether any code paths bypass tenant scoping or normal business rules."}
+{"id": "c147", "lang": "EN", "source": "gpt54:opus", "prompt": "I’m not convinced the new scheduler is fair. We queue jobs by tenant and priority, but some long-running tenants seem to monopolize workers while low-volume tenants see huge tail latency. Please inspect the scheduling algorithm and worker coordination and tell me what fairness or starvation guarantees it actually provides, plus what metrics or simulation we should add to validate changes."}
+{"id": "c148", "lang": "EN", "source": "gpt54:opus", "prompt": "Can you determine whether our optimistic concurrency handling is actually correct in the offline-first mobile sync flow? Clients edit records offline, sync later, and the server merges based on version fields plus field-level timestamps. We’re seeing occasional lost updates and impossible states. Please reason through the merge semantics, clock assumptions, conflict resolution, and API contracts and tell me whether the model is sound or needs redesign."}
+{"id": "c149", "lang": "EN", "source": "gpt54:opus", "prompt": "This looks like O(n^2) but I’m not sure if that’s the real problem. Please inspect the diff/indexing code used in sync and tell me the true time and space complexity on worst-case and typical inputs, whether it’s asymptotically optimal for what we need, and what alternative algorithms or data structures would materially help."}
+{"id": "c150", "lang": "EN", "source": "gpt54:opus", "prompt": "Can you investigate whether our gRPC streaming implementation has backpressure bugs? Under bursty load the producer side keeps buffering, memory grows, and cancellation seems delayed. I need you to inspect how we bridge async tasks to the stream, whether flow control is honored, and where we may be violating expected cancellation or buffering semantics."}
+{"id": "c151", "lang": "EN", "source": "gpt54:opus", "prompt": "Please evaluate the secrets-handling story in this repo. We have app config from env vars, Kubernetes secrets, CI-injected tokens, signed cookies, third-party API keys, and some encrypted columns in the DB. I want a code-and-config audit for accidental secret exposure in logs/errors, weak key management assumptions, bad crypto usage, unsafe rotation paths, and places where developers can unknowingly exfiltrate secrets."}
+{"id": "c152", "lang": "EN", "source": "gpt54:opus", "prompt": "Can this deadlock? There’s a mutex around the in-memory index, another around the LRU cache, and some code grabs both from request paths and compaction paths. Please inspect the lock ordering and re-entrancy assumptions and tell me if there’s any interleaving that wedges the process."}
+{"id": "c153", "lang": "EN", "source": "gpt54:opus", "prompt": "I need a design review for the feature-flag system before we push it into SDKs and edge workers. Today evaluation happens server-side with DB-backed rules and some per-request context. The proposal adds local evaluation, rule caching, percentage rollouts, and user targeting across web, mobile, and edge. Please inspect the current implementation and recommend an architecture that keeps evaluation deterministic, debuggable, privacy-safe, and consistent enough across environments."}
+{"id": "c154", "lang": "EN", "source": "gpt54:opus", "prompt": "Can you root-cause why the model serving API p99 exploded after we switched to dynamic batching? Median got better, but tail latency is terrible and autoscaling is oscillating. Please inspect batching, queueing, timeout policies, concurrency limits, and any interaction with GPU utilization or request-size variance. I need a code-informed explanation and tuning strategy, not generic serving advice."}
+{"id": "c155", "lang": "EN", "source": "gpt54:opus", "prompt": "Is the token refresh flow actually safe under concurrency? The client can issue multiple requests with an expired access token, they all race into refresh, and we rotate refresh tokens on use. Please inspect both client and server code and tell me whether we can invalidate the session, accept replayed tokens, or end up with split-brain auth state."}
+{"id": "c156", "lang": "ZH", "source": "gpt54:opus", "prompt": "帮我通读一下这个仓库里和鉴权相关的代码路径，重点看 Web、API gateway、后台任务这三条链路的 token 校验、权限提升、租户隔离有没有不一致的地方。我要的是一次偏安全审计式的结论：可利用风险、触发条件、影响面、修复优先级，以及你建议怎么改才能不把现有 SSO 流程搞炸。"}
+{"id": "c157", "lang": "ZH", "source": "gpt54:opus", "prompt": "线上偶发重复扣款，现象是用户点一次支付，有时会生成两条成功记录，但幂等表里看起来也有去重。请从下单服务、消息队列、支付回调、数据库事务边界一路梳理，判断到底是幂等设计错了、隔离级别有坑，还是跨服务时序导致的。别只猜，尽量结合代码和现有日志埋点给出可验证的根因链路。"}
+{"id": "c158", "lang": "ZH", "source": "gpt54:opus", "prompt": "这个缓存方案我越看越不踏实：本地 Caffeine + Redis + 异步失效通知。你帮我评估一下它在高并发下的一致性边界，尤其是配置变更、实例扩缩容、网络分区、通知乱序时会不会读到脏数据。顺便给一个改造建议，最好明确哪些地方要强一致，哪些地方接受最终一致。"}
+{"id": "c159", "lang": "ZH", "source": "gpt54:opus", "prompt": "看下这个分布式锁实现到底对不对。"}
+{"id": "c160", "lang": "ZH", "source": "gpt54:opus", "prompt": "我怀疑这里有死锁，但复现很难。帮我分析这几个 goroutine / mutex / channel 的交互，尤其是超时取消、defer 解锁、回调里再拿锁这几处，判断是否存在循环等待或者饥饿。能的话给个最小复现思路和修复方案，不要只说“换成 RWMutex 试试”。"}
+{"id": "c161", "lang": "ZH", "source": "gpt54:opus", "prompt": "为什么这个接口这么慢？"}
+{"id": "c162", "lang": "ZH", "source": "gpt54:opus", "prompt": "帮我做一次数据库层面的性能剖析，不只是看慢 SQL。这个查询链路涉及分页、动态筛选、权限 join、ES 回源、以及结果二次聚合。我要知道瓶颈到底在 SQL 计划、索引选择、网络往返、对象反序列化还是应用层 O(n²) 处理上，并给出值得做的优化顺序，别上来就建议“加缓存”。"}
+{"id": "c163", "lang": "ZH", "source": "gpt54:opus", "prompt": "这个 LRU 实现在线上跑久了内存一直涨，你帮我判断是正常缓存膨胀、对象被意外持有，还是 listener / timer / goroutine 没释放导致的泄漏。希望你能沿着引用链和生命周期分析，不只是看表面上的 map 大小。"}
+{"id": "c164", "lang": "ZH", "source": "gpt54:opus", "prompt": "请评审一下我们这个“删除用户”流程的设计。现在要同时清主库、搜索索引、对象存储、审计日志、推荐特征、下游 webhook，还要满足 GDPR 的可删除要求和财务数据保留要求。你帮我梳理哪些数据该硬删、软删、脱敏、延迟删除，事务怎么切，失败补偿怎么做，才能既合规又不把系统一致性搞崩。"}
+{"id": "c165", "lang": "ZH", "source": "gpt54:opus", "prompt": "帮我看这个算法复杂度是不是最优。"}
+{"id": "c166", "lang": "ZH", "source": "gpt54:opus", "prompt": "最近 K8s 上这个服务一扩容反而 RT 抖得更厉害。你从 JVM 参数、CPU throttling、连接池、HPA 指标、Pod 启停预热、缓存命中率、以及上游负载均衡策略一起分析，看看是不是扩容触发了更差的局部性或者放大了冷启动成本。我要的是系统层面的解释，不是单点参数调优。"}
+{"id": "c167", "lang": "ZH", "source": "gpt54:opus", "prompt": "我想把现在同步串行的导出任务改成可恢复的大任务框架：切片执行、断点续跑、进度可见、失败重试、租户隔离、导出结果可加密下载。你先别急着写代码，先结合现有 repo 评估应该落在现有 job system 上改，还是单独做一个 worker 架构；重点讲清楚状态机、幂等、任务去重、存储模型、以及对数据库和对象存储的压力。"}
+{"id": "c168", "lang": "ZH", "source": "gpt54:opus", "prompt": "帮我深挖一下这次事故：我们切到双写后，主从数据最终出现永久不一致，不是短暂延迟。代码里既有本地事务也有异步补偿，但看起来某些失败分支根本没覆盖。请按时序把所有写路径画清楚，找出会导致不可恢复分叉的点，并给出迁移期更稳妥的双写/回填方案。"}
+{"id": "c169", "lang": "ZH", "source": "gpt54:opus", "prompt": "这个锁粒度合理吗？"}
+{"id": "c170", "lang": "ZH", "source": "gpt54:opus", "prompt": "帮我从安全角度看一下这个文件上传链路：前端直传、后端签名、回调确认、病毒扫描、媒体转码、CDN 分发。我要你重点找 SSRF、路径穿越、MIME 混淆、权限绕过、签名重放、越权下载、以及临时文件泄漏这类问题，并判断哪些风险在我们当前部署方式下是真能打出来的。"}
+{"id": "c171", "lang": "ZH", "source": "gpt54:opus", "prompt": "这个 CRDT/离线同步逻辑用户一旦多端同时编辑就会出现“鬼畜回滚”。你帮我沿着版本向量、merge 策略、服务端去重、时钟漂移、重放保护把整个同步协议看一遍，判断是算法层面不满足收敛，还是实现细节破坏了幂等与交换律。最好能指出最危险的数据丢失场景。"}
+{"id": "c172", "lang": "ZH", "source": "gpt54:opus", "prompt": "看下这里线程安全吗？"}
+{"id": "c173", "lang": "ZH", "source": "gpt54:opus", "prompt": "我们准备把推荐特征计算从批处理迁到流式，但现在 repo 里同时有 Flink job、Kafka consumer、特征回填脚本、在线特征查询服务。请你评估一下端到端 exactly-once 在这里到底能不能成立，哪些环节只能做到 at-least-once，特征时效性和一致性怎么取舍，出现乱序、重放、schema 演进时会怎样。"}
+{"id": "c174", "lang": "ZH", "source": "gpt54:opus", "prompt": "帮我检查这个权限模型设计是不是已经失控了。现在有 RBAC、资源级 ACL、字段级脱敏、组织树继承、临时授权、以及 feature flag 混在一起。你结合代码和数据模型分析一下：有没有隐式提权路径、拒绝优先/允许优先的不一致、缓存导致的陈旧授权、以及查询层和展示层权限不一致的问题。顺便给一个能逐步收敛复杂度的重构方向。"}
+{"id": "c175", "lang": "ZH", "source": "gpt54:opus", "prompt": "这段代码为什么会 OOM？"}
+{"id": "c176", "lang": "ZH", "source": "gpt54:opus", "prompt": "我们 iOS 和 Android 的离线包更新策略最近把崩溃率拉高了，但不是稳定复现。请你从增量包生成、ABI/资源兼容、热更新回滚、签名校验、磁盘清理、启动时机、以及旧版本迁移脚本这几块一起排查，判断更可能是包体不兼容、加载顺序问题，还是资源/so 残留导致的。我要一个能指导排障和止血的分析框架。"}
+{"id": "c177", "lang": "ZH", "source": "gpt54:opus", "prompt": "这个分页方案在大表上为什么越翻越慢，而且偶尔还会漏数据/重复数据？帮我从索引、排序稳定性、回表、快照一致性、主从延迟、以及业务筛选条件动态变化这几方面分析，判断应该改成 seek 分页、游标分页，还是接受近实时不一致。顺便评估迁移成本。"}
+{"id": "c178", "lang": "ZH", "source": "gpt54:opus", "prompt": "请你把这个仓库里和“配置下发”有关的链路完整梳理一下。我们现在有控制台、配置中心、灰度规则、边缘节点、本地缓存、客户端轮询/长连，现场问题是某些用户永远拿不到新配置。我要你从架构上判断是发布模型有缺陷、版本比较逻辑有 bug、缓存失效不闭环，还是多层灰度规则组合后出现了不可达分支。"}
+{"id": "c179", "lang": "ZH", "source": "gpt54:opus", "prompt": "帮我审一下这个 sandbox/插件执行机制。插件能跑用户脚本，现在是容器隔离 + seccomp + 资源限制，但我担心文件系统挂载、网络出口、环境变量注入、宿主机元数据访问、以及日志回传这几块有逃逸或数据泄漏面。请结合实际代码和部署清单判断边界到底在哪，哪些防护只是看起来有。"}

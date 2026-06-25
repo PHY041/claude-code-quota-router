@@ -1,0 +1,27 @@
+{
+  "per_tier_effective_cost": {
+    "haiku": 1.0333333333333334,
+    "sonnet": 3.0,
+    "opus": 5.0
+  },
+  "savings_by_mix": {
+    "benchmark (balanced 33/32/35)": 39.8,
+    "dev-realistic (lookup-heavy 50/35/15)": 53.7,
+    "very-lookup-heavy (60/30/10)": 59.6,
+    "architecture-heavy (20/30/50)": 27.9
+  },
+  "gold36": {
+    "exact": 36,
+    "n": 36,
+    "violations": 0
+  },
+  "non_exact": [
+    {
+      "id": "c077",
+      "lang": "ZH",
+      "truth": "haiku",
+      "pred": "sonnet",
+      "prompt": "列一下 data pipeline 里所有读取 s3:// 开头路径的地方。"
+    }
+  ]
+}

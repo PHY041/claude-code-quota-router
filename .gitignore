@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Never commit secrets
+.env
+*.key
+secrets.json
+
+# Benchmark scratch (the committed data/ files under benchmark/data are intentional)
+benchmark/data/*.tmp

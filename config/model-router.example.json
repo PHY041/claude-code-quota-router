@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+
+  "judge_provider": "google",
+  "judge_model": "gemini-2.5-flash",
+  "judge_api_key_env": "GOOGLE_GENAI_API_KEY",
+  "judge_base_url": "",
+
+  "tier_agent": { "haiku": "worker-haiku", "sonnet": "worker-sonnet" },
+
+  "delegate_tiers": ["haiku", "sonnet"],
+
+  "timeout": 4,
+  "min_chars": 0
+}
