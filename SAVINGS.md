@@ -95,6 +95,18 @@ opus-tier prompt, or a sonnet prompt that fell through on `opus[1m]`, is logged
 with `delegated=null` and books **zero**. So your real number reflects what the
 router genuinely offloaded on your machine, never an ideal.
 
+**Just one session** (each decision is tagged with its `session_id`):
+
+```bash
+python3 ~/.claude/hooks/quota-router/stats.py --last-session   # your current session
+python3 ~/.claude/hooks/quota-router/stats.py --session <id>   # a specific one
+```
+
+`--last-session` picks the most recently logged session — i.e. the one you're in
+right now — so you can finish a chunk of work and immediately see "this session
+saved X tokens." (If you run several Claude Code windows at once, "most recent"
+is whichever wrote last; use `--session <id>` to be exact.)
+
 ## Honesty caveats
 
 - `E = 75K` is an estimate. Your real average could be 40K–150K; the savings scale

@@ -172,13 +172,16 @@ def build_directive(tier: str, agent: str, reason: str) -> str:
     )
 
 
-def log_decision(cfg: dict, judged: str, delegated, prompt_len: int) -> None:
+def log_decision(cfg: dict, judged: str, delegated, prompt_len: int,
+                 session_id: str = "") -> None:
     """Append one routing decision to the JSONL log. Fail-silent.
 
     Privacy: the prompt TEXT is never written — only its character count.
     `delegated` is the tier actually offloaded to a subagent, or None when
     Opus ends up handling the prompt itself (opus tier, or a tier excluded
     from delegate_tiers). stats.py books savings only on delegated rows.
+    `session_id` (from the hook input) lets stats.py report a single
+    session's savings, e.g. `stats.py --last-session`.
     """
     if not cfg.get("log_enabled", True):
         return
@@ -189,6 +192,7 @@ def log_decision(cfg: dict, judged: str, delegated, prompt_len: int) -> None:
             "judged": judged,
             "delegated": delegated,
             "chars": int(prompt_len),
+            "session": session_id or "",
         }
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -202,6 +206,7 @@ def main() -> None:
     except Exception:
         return
     prompt = (data.get("prompt") or "").strip()
+    session_id = data.get("session_id") or ""
     if not prompt:
         return
     # skip: slash commands, system injections, manual-bypass prefix ~
@@ -233,7 +238,7 @@ def main() -> None:
     # record the decision (fail-silent) BEFORE emitting, so stats.py can
     # aggregate real savings. Opus-tier and non-delegated rows are logged too
     # (delegated=None) so the mix and total volume stay honest.
-    log_decision(cfg, tier, tier if will_delegate else None, len(prompt))
+    log_decision(cfg, tier, tier if will_delegate else None, len(prompt), session_id)
 
     if not will_delegate:
         return  # opus tier / non-delegated tier -> Opus handles directly

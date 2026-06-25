@@ -83,7 +83,9 @@ def read_log(path: pathlib.Path) -> list[dict]:
     return rows
 
 
-def report(rows: list[dict], E: float) -> None:
+def report(rows: list[dict], E: float, scope: str | None = None) -> None:
+    if scope:
+        print(f"scope: {scope}\n")
     if not rows:
         print("no routing decisions logged yet.\n"
               "use the router for a while, or run with --project for an estimate.")
@@ -183,6 +185,9 @@ def main() -> None:
     ap.add_argument("--o", type=float, help="custom opus fraction")
     ap.add_argument("--all-tiers", action="store_true",
                     help="project as if both haiku+sonnet delegate (ignore delegate_tiers)")
+    ap.add_argument("--session", help="report only this session_id")
+    ap.add_argument("--last-session", action="store_true",
+                    help="report only the most recently logged session (= your current one)")
     args = ap.parse_args()
 
     delegate = set(cfg.get("delegate_tiers", ["haiku", "sonnet"]))
@@ -200,7 +205,21 @@ def main() -> None:
             project(args.per_day, MIXES[args.mix], args.tokens, args.mix, delegate)
         return
 
-    report(read_log(pathlib.Path(args.log)), args.tokens)
+    rows = read_log(pathlib.Path(args.log))
+    scope = None
+    if args.session:
+        rows = [r for r in rows if r.get("session") == args.session]
+        scope = f"session {args.session[:12]}…"
+    elif args.last_session:
+        tagged = [r for r in rows if r.get("session")]
+        if tagged:
+            sid = max(tagged, key=lambda r: r.get("ts", "")).get("session")
+            rows = [r for r in rows if r.get("session") == sid]
+            scope = f"session {sid[:12]}… (most recent)"
+        else:
+            rows = []
+            scope = "no session-tagged rows yet (pre-session-logging entries are skipped)"
+    report(rows, args.tokens, scope)
 
 
 if __name__ == "__main__":
