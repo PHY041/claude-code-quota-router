@@ -16,8 +16,9 @@ large-content crossover (X1).
 |---|---|
 | Does the dispatch mechanism actually fire as designed? | **YES — verified at transcript level.** |
 | Is answer quality preserved across all tiers? | **YES — 12/12 answers correct.** |
-| Does it save money/quota on small one-shot `claude -p` tasks? | **NO — flat-to-worse. Structural, not a bug.** |
-| Where do savings actually live? | **Long interactive sessions, against the Opus weekly cap — not headless one-shot.** |
+| Does it cut Opus tokens on **bulky** one-shot tasks? | **Raw tokens: YES, −34% to −51% (measured, deduped). But the delta is almost all cache-read, so under a cache-discounted weekly cap it shrinks to ≈0 (−9% / +4%). Verdict hinges on the cap's unknown cache weighting.** |
+| Does it save on **trivial** one-shot tasks? | **NO — flat-to-worse (fixed boot tax dominates; delegation adds a worker).** |
+| Where is the saving largest & most robust? | **Long interactive sessions against the Opus weekly cap. Headless one-shot is the worst case.** |
 
 ## What the dispatch does (clean, cache-independent evidence)
 
@@ -40,17 +41,49 @@ Three findings that do NOT depend on cost/cache noise:
 1. **Real offload.** On D1/D2 the treatment transcript's `toolUseResult.resolvedModel` is
    `claude-haiku-*` — the work genuinely ran on Haiku, not Opus.
 2. **No double-work.** On every delegated treatment run, Opus's *own* tool calls (excluding
-   the spawn) = **0**, and Opus output roughly **halved** vs control (D1: 1498 vs 3160; D2:
-   1389 vs 2490). Opus delegated and relayed — it did not redo the file work. This was the
+   the spawn) = **0**, and Opus output was lower than control (deduped: D1 984 vs 1,456; D2
+   889 vs 1,245). Opus delegated and relayed — it did not redo the file work. This was the
    user's explicit worry ("分配给 Haiku 之后 Opus 自己还写一大堆") — confirmed NOT happening.
 3. **Hard tier protected.** H1/H2 (concurrency reasoning) and X1 (audit) correctly stayed on
    Opus — the router never misrouted a hard task down. Quality-first behavior holds.
 
-## Why one-shot savings are ~0 (the honest part)
+## How much Opus token does delegation actually save? (measured, deduped)
 
-**a) The dollar A/B is confounded by cache-warming order.** Treatment always ran first, so it
-paid cache **creation**; control 15s later rode the warm cache (cache **read**, ~1/12 the
-price). Proof:
+Measured directly from the on-disk transcripts of the two delegated tasks, treatment (router
+ON) vs control (`QUOTA_ROUTER_OFF=1`), summing `message.usage` **once per unique `message.id`**.
+(The JSONL repeats each assistant message's usage across its split content blocks; naive
+line-level summing over-counts ~1.4–1.5×. An independent **codex** re-tally caught this — the
+earlier "−71% / −51%" figures were the inflated record-level numbers. Deduped is the
+billing-correct unit: the API charges each response once.)
+
+| task | arm | uniq msgs | input | cache_create | cache_read | output | **total** |
+|---|---|--:|--:|--:|--:|--:|--:|
+| D1 | treatment | 2 | 17,424 | 37,460 | 113,339 |   984 | **169,207** |
+| D1 | control   | 4 | 17,324 | 28,456 | 298,204 | 1,456 | **345,440** |
+| D2 | treatment | 2 | 17,418 | 37,165 | 113,339 |   889 | **168,811** |
+| D2 | control   | 3 | 17,051 | 27,009 | 209,940 | 1,245 | **255,245** |
+
+- **Raw token saving (all token types weight 1): D1 −51%, D2 −34%.** Real and material.
+- **Mechanism confirmed.** Control runs *more* Opus turns (D1 4 vs 2, D2 3 vs 2) because Opus
+  greps the files itself; each extra turn re-reads the cached context, so **90–97% of the
+  treatment→control gap is `cache_read`**. Delegation removes Opus turns → removes those
+  cumulative cache reads. (Per-turn cache_read is ~53–88k and *grows* with context — it is
+  **not** a flat 150–170k "prefix per turn"; the win comes from turn *count*, not a fixed prefix.)
+- **But the saving is fragile to how the cap counts cached input — because it's almost all
+  `cache_read`,** the cheapest token type. If the weekly Opus cap discounts cached input the
+  way dollar billing does (`cache_read ×0.1`, `cache_create ×1.25`), the same data nets only
+  **D1 −9%, D2 +4% (flat-to-worse)**. We do **not** know Anthropic's weekly-cap weighting for
+  cached input, and that single unknown swings the verdict. **Treat −51% / −34% (raw) and
+  −9% / +4% (cache-weighted) as the two honest bounds.**
+- Caveats: **n = 2** delegated tasks, headless one-shot; the Haiku worker's own ~15k tokens are
+  logged in a *separate* subagent transcript (excluded above) but draw on Haiku's separate,
+  more generous pool; and the cache-order confound below makes the *weighted* number
+  pessimistic for treatment (it ran first → paid the expensive `cache_create`).
+
+### The dollar A/B is still confounded by cache-warming order
+
+Treatment always ran first, so it paid cache **creation**; control ~15s later rode the warm
+cache (cache **read**, ~1/12 the price). Proof:
 
 ```
 run            cache_CREATE   cache_READ   cost$
@@ -60,34 +93,44 @@ X1_treatment   176,148       120,870       1.00
 X1_control      72,298       226,678       0.51   ← rode the warm cache (and X1 wasn't even delegated)
 ```
 
-X1 treatment cost 2× its control while being **not delegated at all** — same fingerprint.
-So the "treatment costs 2×" pattern is run-order, not the router. Treatment-vs-control
-dollars in this matrix are not a usable cost signal.
+X1 treatment cost 2× its control while being **not delegated at all** — same fingerprint, so
+the "treatment costs 2×" pattern is run-order, not the router. Treatment-vs-control *dollars*
+in this matrix are not a usable cost signal. (This confound also *under*-states the deduped
+token saving above, since it inflates treatment's expensive `cache_create`.)
 
-**b) A fixed Opus "boot tax" dominates every session.** Each fresh `claude -p` pays
-~247k–330k Opus input tokens (system prompt + tool defs + CLAUDE.md/memory) *before any task
-runs*. Opus **output** is <1% of that (I1 0.38%, D1 0.60%, X1 0.23%). Delegation removes a
-few-thousand output tokens + self-reads but **cannot touch the boot**, and **adds** a
-~15–17k-token Haiku worker on top. On a small task, that nets flat or worse.
+### A fixed Opus "boot tax" is why *trivial* one-shot tasks save ~0
 
-**c) The crossover did not flip the curve** — the judge classified the audit/count task as
-**sonnet → action `none`** (not delegate-eligible; `delegate_tiers=["haiku"]`), so both arms
-ran identically on Opus. Correct for quality (audits shouldn't be blindly offloaded), but it
-means large-content delegation was never exercised here.
+Each fresh `claude -p` pays ~247k–330k Opus input tokens (system prompt + tool defs +
+CLAUDE.md/memory) *before any task runs*; Opus **output** is <1% of that (I1 0.38%, D1 0.60%).
+On a trivial task there is almost no intermediate file-work to offload, so delegation cannot
+touch the boot and **adds** a ~15k Haiku worker → nets flat or worse. The measured saving
+above only appears when the task is genuinely **bulky** (many file reads / long intermediate
+output) so that removing Opus turns removes real `cache_read`.
 
-## Where the router genuinely pays
+### The crossover never exercised large-content delegation
+
+The judge classified the audit/count task (X1) as **sonnet → action `none`** (not
+delegate-eligible; `delegate_tiers=["haiku"]`), so both arms ran identically on Opus. Correct
+for quality (audits shouldn't be blindly offloaded), but it means the biggest-content case was
+never delegated here.
+
+## Where the router pays most
 
 The binding constraint for a Max subscriber is the **weekly Opus cap (Opus tokens)**, not
-dollars. Delegation's clean win — moving file-reading + intermediate generation onto Haiku —
-**compounds only in long interactive sessions**:
+dollars. The measured win above is real in raw tokens, and is **largest & most robust in long
+interactive sessions**, where two effects compound and are *order-independent*:
 
-- The ~250k boot is paid **once** and amortized over dozens of turns (headless re-pays it
-  every prompt → headless is the worst case and *understates* the router).
-- A worker that reads 30k of files keeps that 30k **out of Opus's context permanently**;
-  over 20 turns that's ~600k of Opus cache-read tokens never charged against the Opus cap.
+- The ~250k boot is paid **once** and amortized over many turns (headless re-pays it every
+  prompt → headless one-shot is the worst case and *understates* the router).
+- A worker that reads 30k of files keeps that 30k **out of Opus's context permanently**; over
+  20 turns that is hundreds of k of Opus cache-read never charged against Opus — and this part
+  does **not** depend on run order.
 
-So: **dispatch real & quality-safe = proven now; realized Opus-cap savings = structurally
-real but only in warm multi-turn sessions, invisible in one-shot.**
+**Bottom line:** dispatch real & quality-safe = proven. Opus-token saving on bulky tasks =
+real in raw tokens (**−34% to −51%, deduped, n=2**) but **almost entirely `cache_read`**, so
+its true weight against the weekly cap is unknown — anywhere from ~half down to ~0 depending
+on how the cap counts cached input. Honest headline: **a real token-shape win, not a
+guaranteed quota win.**
 
 ## Fixes
 
@@ -128,3 +171,9 @@ Evidence + scripts (session-temp; the `runs/` JSON + transcripts are the proof a
 `scratchpad/{run_matrix,run_crossover,parse_transcript,grade_matrix,build_evidence}.py`,
 `scratchpad/runs/`, sandbox at `scratchpad/sandbox/`. Transcripts under
 `~/.claude/projects/*/<session_id>.jsonl`. Hook decisions in `~/.claude/quota-router-log.jsonl`.
+
+The deduped token table above was computed by summing `message.usage` per unique `message.id`
+over the four D1/D2 transcripts, and **independently re-derived by codex** (`codex-cli 0.128.0`,
+brief in `scratchpad/codex_verify_savings.md`, verdict in `scratchpad/codex_verdict.txt`).
+codex confirmed the raw record-level numbers, flagged the duplicate-`message.id` over-count,
+and ruled the saving **"holds-with-caveats"** (raw −51% / −34%; cache-weighted −9% / +4%).
